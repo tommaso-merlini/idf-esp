@@ -4,8 +4,7 @@ arduino-cli upload -p /dev/ttyACM0 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc .
 arduino-cli monitor -p /dev/ttyACM0 -c baudrate=115200
 */
 
-#include "gpio.c"
-#include "config.h"
+#include "src/dht22.h"
 
 #define GPIO_PIN 17
 
@@ -19,25 +18,33 @@ void print32Bits(uint32_t value) {
   Serial.println();
 }
 
-
 void setup() {
     Serial.begin(9600);
     delay(5000);
-    // set_pin_read_enable(GPIO_PIN);
-    // set_pin_pullup_resistor(GPIO_PIN);
-    // gpio_test();
-    Serial.println("Configuration complete. Starting to read pin state.");
+    Serial.println("DHT22 Sensor Reader");
+    Serial.println("Configuration complete. Starting to read sensor.");
     Serial.println("------------------------------------");
+    
+    delay(2000); // DHT22 needs time to stabilize after power-on
 }
 
 void loop() {
-    uint32_t w_pin = 17;
-    uint32_t r_pin = 18;
-
-    delay(1000);
-    write_pin(w_pin, 0);
-    Serial.println(read_pin(r_pin));
-    delay(1000);
-    write_pin(w_pin, 1);
-    Serial.println(read_pin(r_pin));
+    float temperature, humidity;
+    
+    if (readDHT22(GPIO_PIN, &temperature, &humidity)) {
+      Serial.println("=== SUCCESS ===");
+      Serial.print("Humidity: ");
+      Serial.print(humidity, 1);
+      Serial.println(" %");
+      
+      Serial.print("Temperature: ");
+      Serial.print(temperature, 1);
+      Serial.println(" °C");
+      Serial.println();
+    } else {
+      Serial.println("Failed to read from DHT22 sensor");
+      Serial.println();
+    }
+    
+    delay(2000); // Wait at least 2 seconds between readings
 }

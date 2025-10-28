@@ -10,3 +10,4 @@
 #define GPIO_OUT_W1TS_REG    (volatile uint32_t *)(GPIO_BASE_ADD + 0x0008)
 #define GPIO_OUT_W1TC_REG    (volatile uint32_t *)(GPIO_BASE_ADD + 0x000C)
 #define GPIO_ENABLE_W1TS_REG (volatile uint32_t *)(GPIO_BASE_ADD + 0x0024)
+#define GPIO_ENABLE_W1TC_REG (volatile uint32_t *)(GPIO_BASE_ADD + 0x0028)
