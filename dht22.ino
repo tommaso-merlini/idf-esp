@@ -32,7 +32,6 @@ void loop() {
     float temperature, humidity;
     
     if (readDHT22(GPIO_PIN, &temperature, &humidity)) {
-      Serial.println("=== SUCCESS ===");
       Serial.print("Humidity: ");
       Serial.print(humidity, 1);
       Serial.println(" %");
@@ -46,5 +45,5 @@ void loop() {
       Serial.println();
     }
     
-    delay(2000); // Wait at least 2 seconds between readings
+    delay(2000);
 }
