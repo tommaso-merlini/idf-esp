@@ -1,0 +1,105 @@
+# ESP-IDF Build System
+build/
+sdkconfig
+sdkconfig.old
+*.sdkconfig
+managed_components/
+
+# Build artifacts
+*.elf
+*.bin
+*.map
+*.hex
+*.o
+*.a
+*.so
+*.d
+*.su
+*.obj
+*.lib
+*.exe
+*.out
+
+# CMake & IDF tools
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+*.cmake
+*.ninja
+*.ninja_deps
+*.ninja_log
+compile_commands.json
+
+# ESP-IDF project config
+.project
+.cproject
+.settings/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & temp files
+*.log
+*.tmp
+*.bak
+*.orig
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Flash & partition tools
+partition-table.csv
+partitions.csv
+*.csv
+
+# Bootloader & OTA
+bootloader/
+bootloader.bin
+ota_data_initial.bin
+
+# Flasher args
+flasher_args.json
+
+# IDF Monitor / Serial
+.idf_monitor
+*.idf
+
+# VS Code ESP-IDF Extension
+.vscode/
+launch.json
+tasks.json
+
+# CLion / other IDEs
+cmake-build-debug/
+cmake-build-release/
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Local config overrides
+config.local.h
+local/
+
+# Secrets & credentials
+*.pem
+*.key
+*.crt
+*.cer
+*.jks
+*.p12
+*.keystore
+*.pfx
+
+.env
+
+# Git
+.git/
+.gitignore~
